@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#030508">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>ঈদ মোবারক ✨</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cinzel:wght@400;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Noto+Serif+Bengali:wght@300;400;600;700&family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Amiri:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+
+<style>
+/* ═══════════════════════════════════════════════════
+   FULL MERGED STYLE — Elite Eid Mubarak
+═══════════════════════════════════════════════════ */
+:root {
+  --bg: #030508;
+  --bg2: #070b14;
+  --gold: #c8a96e;
+  --gold-l: #e8d5a3;
+  --gold-d: #7a5e2a;
+  --rose: #c17078;
+  --rose-l: #dda0a8;
+  --silver: #8ba0b4;
+  --cream: #f0eae0;
+  --muted: rgba(240,234,224,0.58);
+  --gb: rgba(255,255,255,0.04);
+  --gbd: rgba(7,11,20,0.72);
+  --gbb: rgba(255,255,255,0.1);
+  --gbs: rgba(255,255,255,0.18);
+  --r-sm: 8px; --r-md: 16px; --r-lg: 22px; --r-xl: 32px;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%;}
+body{background:var(--bg);color:var(--cream);font-family:"Noto Serif Bengali","Cormorant Garamond",serif;overflow-x:hidden;cursor:none;min-height:100vh;line-height:1.6;}
+@media(hover:none){body{cursor:auto;}.cursor-core,.cursor-halo{display:none;}}
+#bgCanvas{position:fixed;inset:0;z-index:0;pointer-events:none;}
+.noise-overlay{position:fixed;inset:0;z-index:1;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.045'/%3E%3C/svg%3E");opacity:.45;}
+.cursor-core{position:fixed;z-index:99999;width:8px;height:8px;background:var(--gold-l);border-radius:50%;pointer-events:none;transform:translate(-50%,-50%);mix-blend-mode:screen;}
+.cursor-halo{position:fixed;z-index:99998;width:36px;height:36px;border:1px solid rgba(200,169,110,0.42);border-radius:50%;pointer-events:none;transform:translate(-50%,-50%);transition:width .25s cubic-bezier(.34,1.56,.64,1),height .25s cubic-bezier(.34,1.56,.64,1),border-color .25s;}
+.cursor-halo.expand{width:60px;height:60px;border-color:rgba(200,169,110,0.9);}
+.cursor-halo.press{width:22px;height:22px;border-color:rgba(193,112,120,0.9);}
+
+/* LOADER */
+#loader{position:fixed;inset:0;z-index:9999;background:var(--bg);display:flex;align-items:center;justify-content:center;transition:opacity .9s ease,visibility .9s ease;}
+#loader.hide{opacity:0;visibility:hidden;}
+.loader-inner{display:flex;flex-direction:column;align-items:center;gap:1rem;position:relative;}
+.loader-ring{position:absolute;border-radius:50%;border:1px solid;animation:lring 3s ease-in-out infinite;}
+.loader-ring.r1{width:110px;height:110px;border-color:rgba(200,169,110,0.32);}
+.loader-ring.r2{width:155px;height:155px;border-color:rgba(200,169,110,0.15);animation-delay:.5s;}
+.loader-ring.r3{width:200px;height:200px;border-color:rgba(200,169,110,0.06);animation-delay:1s;}
+@keyframes lring{0%,100%{transform:scale(1);opacity:.7}50%{transform:scale(1.06);opacity:1}}
+.loader-moon{font-size:3.5rem;z-index:2;position:relative;animation:lmoon 2s ease-in-out infinite;filter:drop-shadow(0 0 24px rgba(200,169,110,0.65));}
+@keyframes lmoon{0%,100%{transform:scale(1) rotate(-5deg)}50%{transform:scale(1.14) rotate(5deg)}}
+.loader-bismillah{font-family:serif;font-size:1.35rem;color:var(--gold);opacity:.65;letter-spacing:2px;}
+.loader-text{font-family:"Noto Serif Bengali",serif;font-size:.8rem;color:var(--muted);letter-spacing:3px;}
+.loader-progress{width:160px;height:1px;background:rgba(200,169,110,0.12);border-radius:2px;overflow:hidden;}
+.loader-bar{height:100%;width:0%;background:linear-gradient(90deg,transparent,var(--gold),var(--gold-l),var(--gold));transition:width .08s linear;}
+
+/* PARTICLES */
+.particle{position:fixed;pointer-events:none;z-index:2;user-select:none;animation:pFloat linear infinite;}
+@keyframes pFloat{0%{transform:translateY(-5vh) rotate(0deg);opacity:0}8%{opacity:1}92%{opacity:.5}100%{transform:translateY(108vh) translateX(var(--pd)) rotate(var(--ps));opacity:0}}
+
+/* BURST */
+.hburst{position:fixed;pointer-events:none;z-index:9999;font-size:1rem;animation:hbfly 1.5s ease-out forwards;transform:translate(-50%,-50%);}
+@keyframes hbfly{0%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(calc(-50% + var(--hx)),calc(-50% + var(--hy))) scale(0.1)}}
+
+/* GLASS SYSTEM */
+.glass-ultra,.glass-dark,.glass-parchment{position:relative;overflow:hidden;isolation:isolate;}
+.glass-ultra{background:linear-gradient(145deg,rgba(255,248,230,.07) 0%,rgba(255,255,255,.04) 40%,rgba(200,169,110,.04) 100%);backdrop-filter:blur(52px) saturate(2.2) brightness(1.08) contrast(1.04);-webkit-backdrop-filter:blur(52px) saturate(2.2) brightness(1.08) contrast(1.04);border-radius:var(--r-lg);border-top:1.2px solid rgba(255,255,255,.52);border-left:1.2px solid rgba(255,255,255,.22);border-right:1.2px solid rgba(255,255,255,.12);border-bottom:1.2px solid rgba(255,255,255,.08);box-shadow:0 32px 80px rgba(0,0,0,.55),0 8px 24px rgba(0,0,0,.38),0 0 60px rgba(200,169,110,.06),inset 0 1px 0 rgba(255,255,255,.28),inset 0 -1px 0 rgba(0,0,0,.22),inset 1px 0 0 rgba(255,255,255,.12);}
+.glass-ultra::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(170deg,rgba(255,255,255,.22) 0%,rgba(255,255,255,.1) 18%,transparent 42%),linear-gradient(90deg,rgba(255,255,255,.1) 0%,transparent 20%);z-index:1;}
+.glass-ultra::after{content:"";position:absolute;top:-20%;left:-80%;width:55%;height:140%;background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.09) 50%,transparent 70%);transform:skewX(-18deg);animation:liqShimmer 7s ease-in-out infinite;pointer-events:none;z-index:2;}
+@keyframes liqShimmer{0%{left:-80%;opacity:0}15%{opacity:1}60%{left:160%;opacity:.7}61%{opacity:0}100%{left:160%;opacity:0}}
+.glass-dark{background:linear-gradient(145deg,rgba(255,255,255,.055) 0%,rgba(255,255,255,.022) 50%,rgba(0,0,0,.18) 100%);backdrop-filter:blur(44px) saturate(2) brightness(1.06) contrast(1.05);-webkit-backdrop-filter:blur(44px) saturate(2) brightness(1.06) contrast(1.05);border-radius:var(--r-md);border-top:1px solid rgba(255,255,255,.4);border-left:1px solid rgba(255,255,255,.18);border-right:1px solid rgba(255,255,255,.08);border-bottom:1px solid rgba(255,255,255,.05);box-shadow:0 20px 54px rgba(0,0,0,.5),0 4px 14px rgba(0,0,0,.32),0 0 40px rgba(200,169,110,.04),inset 0 1px 0 rgba(255,255,255,.22),inset 0 -1px 0 rgba(0,0,0,.2),inset 1px 0 0 rgba(255,255,255,.09);transition:transform .45s cubic-bezier(.34,1.56,.64,1),box-shadow .35s ease,border-color .3s ease,background .35s ease;}
+.glass-dark::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(168deg,rgba(255,255,255,.16) 0%,rgba(255,255,255,.06) 22%,transparent 50%),linear-gradient(90deg,rgba(255,255,255,.07) 0%,transparent 22%);z-index:1;}
+.glass-dark:hover{transform:translateY(-6px) scale(1.012) !important;background:linear-gradient(145deg,rgba(255,255,255,.09) 0%,rgba(255,255,255,.038) 50%,rgba(0,0,0,.08) 100%);border-top:1px solid rgba(255,255,255,.6);border-left:1px solid rgba(255,255,255,.28);box-shadow:0 36px 80px rgba(0,0,0,.58),0 10px 28px rgba(0,0,0,.38),0 0 50px rgba(200,169,110,.1),inset 0 1px 0 rgba(255,255,255,.35);}
+.glass-dark::after{content:"";position:absolute;top:-30%;left:-100%;width:50%;height:160%;background:linear-gradient(108deg,transparent 25%,rgba(255,255,255,.07) 50%,transparent 75%);transform:skewX(-18deg);pointer-events:none;z-index:2;opacity:0;}
+.glass-dark:hover::after{animation:liqHoverShimmer .7s ease-out forwards;}
+@keyframes liqHoverShimmer{0%{left:-100%;opacity:0}10%{opacity:1}100%{left:160%;opacity:0}}
+.glass-parchment{background:linear-gradient(145deg,rgba(255,245,215,.072) 0%,rgba(255,255,255,.032) 45%,rgba(200,169,110,.048) 80%,rgba(0,0,0,.1) 100%);backdrop-filter:blur(58px) saturate(2.4) brightness(1.1) contrast(1.03);-webkit-backdrop-filter:blur(58px) saturate(2.4) brightness(1.1) contrast(1.03);border-radius:var(--r-xl);border-top:1.5px solid rgba(255,255,255,.55);border-left:1px solid rgba(255,255,255,.24);border-right:1px solid rgba(255,255,255,.1);border-bottom:1px solid rgba(200,169,110,.15);box-shadow:0 40px 100px rgba(0,0,0,.6),0 12px 32px rgba(0,0,0,.42),0 0 80px rgba(200,169,110,.08),inset 0 1px 0 rgba(255,255,255,.32),inset 0 -1px 0 rgba(0,0,0,.25),inset 1px 0 0 rgba(255,255,255,.14),inset -1px 0 0 rgba(200,169,110,.06);}
+.glass-parchment::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:1;background:linear-gradient(172deg,rgba(255,255,255,.2) 0%,rgba(255,248,220,.1) 14%,rgba(255,255,255,.04) 32%,transparent 55%),radial-gradient(ellipse at 18% 20%,rgba(200,169,110,.07) 0%,transparent 55%),linear-gradient(90deg,rgba(255,255,255,.11) 0%,transparent 18%);}
+.glass-parchment::after{content:"";position:absolute;top:-10%;left:-60%;width:42%;height:120%;background:linear-gradient(110deg,transparent 20%,rgba(255,248,220,.08) 50%,transparent 80%);transform:skewX(-14deg);animation:liqParchShimmer 10s ease-in-out infinite 2s;pointer-events:none;z-index:2;}
+@keyframes liqParchShimmer{0%{left:-60%;opacity:0}12%{opacity:1}65%{left:160%;opacity:.55}66%{opacity:0}100%{left:160%;opacity:0}}
+
+/* MAIN & SECTIONS */
+main{position:relative;z-index:10;}
+.section{position:relative;z-index:10;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:90px 24px;overflow:hidden;}
+.s-center{gap:2.8rem;}
+
+/* HERO */
+.hero-bg-text{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-family:"Cinzel Decorative",serif;font-size:clamp(10rem,30vw,26rem);font-weight:700;color:rgba(200,169,110,0.022);user-select:none;pointer-events:none;line-height:.9;letter-spacing:-.02em;z-index:-1;white-space:nowrap;}
+.ornament-row{display:flex;align-items:center;gap:1.1rem;margin-bottom:2.8rem;opacity:0;animation:fadeUp .8s ease .3s forwards;}
+.orn-wing{height:1px;width:85px;background:linear-gradient(90deg,transparent,var(--gold));}
+.orn-wing.right{background:linear-gradient(90deg,var(--gold),transparent);}
+.orn-gem{color:var(--gold);font-size:.9rem;text-shadow:0 0 12px var(--gold);}
+.moon-wrap{position:relative;width:220px;height:220px;cursor:pointer;margin-bottom:1.2rem;opacity:0;animation:fadeUp 1.1s ease .6s forwards;}
+.mc{position:absolute;border-radius:50%;border:1px solid;animation:mcring 3.5s ease-in-out infinite;}
+.mc.c1{inset:0;border-color:rgba(200,169,110,.26);}
+.mc.c2{inset:-22px;border-color:rgba(200,169,110,.12);animation-delay:.6s;}
+.mc.c3{inset:-46px;border-color:rgba(200,169,110,.05);animation-delay:1.2s;}
+@keyframes mcring{0%,100%{opacity:.8;transform:scale(1)}50%{opacity:.25;transform:scale(1.07)}}
+.morbit{position:absolute;border-radius:50%;border:1px solid rgba(200,169,110,.07);animation:orb linear infinite;}
+.morbit.or1{inset:-64px;animation-duration:10s;}
+.morbit.or2{inset:-86px;animation-duration:16s;animation-direction:reverse;}
+@keyframes orb{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+.moon-emoji{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:7rem;filter:drop-shadow(0 0 44px rgba(200,169,110,.72));animation:mfloat 5s ease-in-out infinite;user-select:none;}
+@keyframes mfloat{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-13px) rotate(4deg)}}
+.moon-hint{position:absolute;bottom:-28px;left:50%;transform:translateX(-50%);font-family:"Cinzel",serif;font-size:.55rem;letter-spacing:4px;color:rgba(200,169,110,.32);white-space:nowrap;text-transform:uppercase;animation:blink 2.6s ease-in-out infinite;}
+@keyframes blink{0%,100%{opacity:.2}60%{opacity:.9}}
+.hero-copy{text-align:center;margin-top:3.8rem;opacity:0;animation:fadeUp .9s ease 1.2s forwards;}
+.hero-eyebrow{font-family:"Cinzel",serif;font-size:.6rem;letter-spacing:7px;color:rgba(200,169,110,.4);text-transform:uppercase;margin-bottom:1.1rem;}
+.hero-title{font-family:"Noto Serif Bengali",serif;font-size:clamp(3rem,11vw,7.5rem);font-weight:700;background:linear-gradient(145deg,var(--gold-d),var(--gold),var(--gold-l),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1;filter:drop-shadow(0 0 45px rgba(200,169,110,.22));}
+.hero-arabic{font-family:serif;font-size:clamp(1.3rem,4vw,2rem);color:rgba(200,169,110,.48);margin-top:.5rem;letter-spacing:2px;}
+.hero-sub{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:clamp(.95rem,2.5vw,1.3rem);color:var(--muted);margin-top:.8rem;}
+.hero-sub em{color:var(--gold-l);font-style:normal;}
+.hero-div{display:flex;align-items:center;gap:.75rem;justify-content:center;margin-top:1.5rem;}
+.hd-l{width:50px;height:1px;background:linear-gradient(90deg,transparent,rgba(200,169,110,.4));}
+.hd-r{width:50px;height:1px;background:linear-gradient(90deg,rgba(200,169,110,.4),transparent);}
+.hd-gem{color:var(--gold);font-size:.7rem;}
+.scroll-ind{position:absolute;bottom:2.5rem;display:flex;flex-direction:column;align-items:center;gap:.5rem;opacity:0;animation:fadeUp .8s ease 3s forwards;}
+.si-txt{font-family:"Cinzel",serif;font-size:.52rem;letter-spacing:5px;color:rgba(200,169,110,.28);text-transform:uppercase;}
+.si-track{width:1px;height:50px;background:linear-gradient(180deg,rgba(200,169,110,.3),transparent);position:relative;overflow:hidden;}
+.si-pip{position:absolute;top:0;left:50%;transform:translateX(-50%);width:3px;height:3px;border-radius:50%;background:var(--gold);animation:sipip 2s ease-in-out infinite;}
+@keyframes sipip{0%{top:0;opacity:1}100%{top:100%;opacity:0}}
+
+/* EID CARD SECTION 2 */
+.eid-card{max-width:570px;width:100%;padding:58px 50px;text-align:center;}
+.card-toprule{position:absolute;top:0;left:20%;right:20%;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:.55;border-radius:2px;}
+.card-arabic{font-family:serif;font-size:clamp(2rem,8vw,3.8rem);color:var(--gold-l);text-shadow:0 0 30px rgba(200,169,110,.3);line-height:1.6;margin-bottom:.5rem;}
+.card-trans{font-family:"Cinzel",serif;font-size:.62rem;letter-spacing:5px;color:rgba(200,169,110,.38);margin-bottom:1.6rem;}
+.card-divider{display:flex;align-items:center;gap:.75rem;margin-bottom:1.6rem;}
+.cdl{flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(200,169,110,.28),transparent);}
+.cdd{color:var(--gold);font-size:.75rem;}
+.card-title{font-family:"Noto Serif Bengali",serif;font-size:clamp(3rem,9.5vw,6rem);background:linear-gradient(135deg,var(--gold),var(--gold-l),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1;filter:drop-shadow(0 0 20px rgba(200,169,110,.28));}
+.card-tagline{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:1rem;color:var(--muted);margin-top:1rem;line-height:1.75;}
+.card-icons{font-size:1.3rem;margin-top:1.2rem;letter-spacing:10px;}
+
+/* PORTRAIT */
+.portrait-scene{position:relative;display:flex;flex-direction:column;align-items:center;}
+.portrait-ambient{position:absolute;inset:-80px;border-radius:50%;background:radial-gradient(ellipse,rgba(193,112,120,.1) 0%,transparent 65%);animation:pglow 5s ease-in-out infinite;pointer-events:none;}
+@keyframes pglow{0%,100%{opacity:.5;transform:scale(1)}50%{opacity:1;transform:scale(1.15)}}
+.fd{position:absolute;pointer-events:none;color:var(--gold);opacity:.38;animation:fdanim ease-in-out infinite;font-size:1rem;}
+.fd1{top:-22px;left:-32px;animation-duration:3.5s;}
+.fd2{top:-12px;right:-26px;animation-duration:4s;animation-delay:.5s;font-size:1.2rem;}
+.fd3{bottom:62px;left:-30px;animation-duration:4.5s;animation-delay:1s;}
+.fd4{bottom:58px;right:-27px;animation-duration:3.8s;animation-delay:.3s;}
+.fd5{top:45%;left:-38px;animation-duration:5s;animation-delay:1.5s;font-size:.75rem;}
+@keyframes fdanim{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-9px) rotate(5deg)}}
+.portrait-frame{position:relative;width:clamp(240px,58vw,295px);}
+.photo-img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;border-radius:18px;}
+.photo-gloss{position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.06) 0%,transparent 25%,transparent 60%,rgba(3,5,8,.72) 100%);pointer-events:none;}
+.frame-svg{position:absolute;inset:-16px;pointer-events:none;}
+.portrait-nametag{position:absolute;bottom:18px;left:0;right:0;text-align:center;z-index:5;}
+.pnt-name{font-family:"Great Vibes",cursive;font-size:2.1rem;color:var(--gold-l);text-shadow:0 2px 22px rgba(0,0,0,.95);}
+.pnt-rule{width:40px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:3px auto;}
+.pnt-sub{font-family:"Cinzel",serif;font-size:.52rem;letter-spacing:3px;color:rgba(200,169,110,.48);}
+.portrait-caption{text-align:center;}
+.pc-for{font-family:"Cinzel",serif;font-size:.58rem;letter-spacing:5px;color:rgba(200,169,110,.32);text-transform:uppercase;}
+.pc-name{font-family:"Great Vibes",cursive;font-size:clamp(2.4rem,8vw,3.5rem);color:var(--rose-l);text-shadow:0 0 32px rgba(193,112,120,.28);line-height:1.2;}
+.pc-rule{width:58px;height:1px;background:linear-gradient(90deg,transparent,var(--rose),transparent);margin:6px auto;}
+.pc-tag{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:.9rem;color:var(--muted);}
+
+/* SECTION HEADERS */
+.sec-header{text-align:center;margin-bottom:3.5rem;}
+.sh-eye{font-family:"Cinzel",serif;font-size:.62rem;letter-spacing:6px;color:rgba(200,169,110,.36);text-transform:uppercase;margin-bottom:.75rem;}
+.sh-title{font-family:"Noto Serif Bengali",serif;font-size:clamp(1.7rem,5vw,3rem);background:linear-gradient(135deg,var(--gold),var(--gold-l));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;filter:drop-shadow(0 0 20px rgba(200,169,110,.18));line-height:1.3;margin-bottom:.5rem;}
+.sh-sub{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:.95rem;color:var(--muted);line-height:1.65;}
+
+/* QUOTES */
+.quotes-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;max-width:940px;width:100%;}
+.qt-card{padding:34px 30px;position:relative;opacity:0;transform:translateY(26px);transition:all .9s cubic-bezier(.34,1.56,.64,1);}
+.qt-card.visible{opacity:1;transform:translateY(0);}
+.qt-large{grid-row:span 2;}
+.qt-wide{grid-column:span 2;}
+.qt-num{font-family:"Cinzel Decorative",serif;font-size:.52rem;letter-spacing:3px;color:rgba(200,169,110,.22);margin-bottom:1rem;}
+.qt-mark{display:block;font-family:"Cormorant Garamond",serif;font-size:3.5rem;color:var(--gold);opacity:.18;line-height:1;margin-bottom:.2rem;}
+.qt-txt{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:clamp(.9rem,2vw,1.05rem);line-height:1.95;color:rgba(240,234,224,.85);font-weight:300;margin-bottom:1rem;}
+.qt-auth{font-family:"Cinzel",serif;font-size:.58rem;letter-spacing:3px;color:var(--gold);opacity:.52;text-transform:uppercase;}
+.qt-rule{position:absolute;bottom:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(200,169,110,.1),transparent);}
+
+/* LETTER */
+.letter-wrap{max-width:700px;width:100%;}
+.letter-header{text-align:center;margin-bottom:2.5rem;}
+.lh-icon{font-size:2rem;margin-bottom:.5rem;}
+.lh-label{font-family:"Cinzel",serif;font-size:.58rem;letter-spacing:5px;color:rgba(200,169,110,.36);text-transform:uppercase;}
+.letter-card{padding:58px 54px;position:relative;}
+.lc-toprule{position:absolute;top:0;left:15%;right:15%;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:.48;}
+.lc-bottomrule{position:absolute;bottom:0;left:15%;right:15%;height:1px;background:linear-gradient(90deg,transparent,rgba(200,169,110,.28),transparent);}
+.lc-watermark{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:14rem;opacity:.02;pointer-events:none;user-select:none;}
+.lc-bigq{position:absolute;top:24px;left:36px;font-family:"Great Vibes",cursive;font-size:6rem;color:var(--gold);opacity:.07;line-height:1;pointer-events:none;}
+.letter-to{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:1.25rem;color:var(--rose-l);margin-bottom:.4rem;}
+.lt-underline{width:42px;height:1px;background:linear-gradient(90deg,var(--rose),transparent);margin-bottom:1.8rem;}
+.letter-p{font-family:"Noto Serif Bengali",serif;font-size:clamp(.88rem,2vw,1rem);line-height:2.2;color:rgba(240,234,224,.78);font-weight:300;margin-bottom:1.3rem;opacity:0;transform:translateY(10px);transition:all .75s ease;}
+.letter-p.visible{opacity:1;transform:translateY(0);}
+.lhi{color:var(--gold-l);font-style:italic;}
+.lrose{color:var(--rose-l);}
+.letter-div{display:flex;align-items:center;gap:1rem;margin:1.5rem 0;opacity:.38;font-size:.9rem;}
+.ldl{flex:1;height:1px;background:rgba(200,169,110,.28);}
+.letter-from{text-align:right;margin-top:2.5rem;padding-top:1.5rem;border-top:1px solid rgba(200,169,110,.1);opacity:0;transition:all .9s ease .4s;}
+.letter-from.visible{opacity:1;}
+.lf-label{font-family:"Cinzel",serif;font-size:.58rem;letter-spacing:4px;color:rgba(200,169,110,.35);text-transform:uppercase;margin-bottom:.4rem;}
+.lf-name{font-family:"Great Vibes",cursive;font-size:2.3rem;color:var(--gold-l);}
+.lf-seal{color:var(--gold);margin-top:.4rem;font-size:1rem;opacity:.45;display:block;}
+
+/* DUAS */
+.duas-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:940px;width:100%;}
+.dua-card{padding:34px 24px;text-align:center;opacity:0;transform:translateY(20px);transition:all .8s cubic-bezier(.34,1.56,.64,1);}
+.dua-card.visible{opacity:1;transform:translateY(0);}
+.dc-glow{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%,rgba(200,169,110,.04) 0%,transparent 70%);pointer-events:none;}
+.dc-icon{font-size:2.2rem;margin-bottom:1rem;display:block;}
+.dc-title{font-family:"Cormorant Garamond",serif;font-size:1.1rem;font-weight:600;color:var(--gold-l);margin-bottom:.75rem;}
+.dc-txt{font-size:.82rem;line-height:1.9;color:var(--muted);font-weight:300;}
+
+/* ═══════════════════════════════════════════════════
+   SECTION 7: EID CARDS GALLERY (5 CARDS)
+═══════════════════════════════════════════════════ */
+#s-eid-cards {
+  min-height: auto;
+  padding: 100px 24px 80px;
+}
+.eid-cards-section-header {
+  text-align: center;
+  margin-bottom: 55px;
+  width: 100%;
+}
+.eid-cards-section-header .ecs-eye {
+  font-family: "Cinzel", serif;
+  font-size: .6rem;
+  letter-spacing: 7px;
+  color: rgba(200,169,110,.32);
+  text-transform: uppercase;
+  margin-bottom: .8rem;
+  display: block;
+}
+.eid-cards-section-header h2 {
+  font-family: "Noto Serif Bengali", serif;
+  font-size: clamp(1.8rem, 5vw, 3.2rem);
+  background: linear-gradient(135deg, var(--gold-d), var(--gold), var(--gold-l));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  filter: drop-shadow(0 0 24px rgba(200,169,110,.22));
+  line-height: 1.2;
+  margin-bottom: .6rem;
+}
+.eid-cards-section-header p {
+  font-family: "Cormorant Garamond", serif;
+  font-style: italic;
+  color: var(--muted);
+  font-size: 1rem;
+}
+
+/* Cards wrapper — 5 cards, row-1: 3 cards, row-2: 2 cards centered */
+.cards-gallery-wrap {
+  width: 100%;
+  max-width: 1100px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+.cards-row {
+  display: flex;
+  gap: 24px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+/* Each mini card */
+.ec {
+  width: 300px;
+  min-height: 420px;
+  border-radius: 20px;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(36px);
+  transition:
+    opacity .8s ease,
+    transform .8s cubic-bezier(.34,1.56,.64,1),
+    box-shadow .4s ease;
+  flex-shrink: 0;
+}
+.ec.visible { opacity: 1; transform: translateY(0); }
+.ec:hover { transform: translateY(-10px) scale(1.025) !important; }
+.ec::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -70%;
+  width: 45%;
+  height: 200%;
+  background: linear-gradient(105deg, transparent 35%, rgba(255,255,255,.05) 50%, transparent 65%);
+  transition: left .65s ease;
+  pointer-events: none;
+  z-index: 20;
+}
+.ec:hover::after { left: 130%; }
+
+.ec-inner {
+  position: relative;
+  z-index: 5;
+  width: 100%;
+  height: 100%;
+  min-height: 420px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 36px 24px;
+  text-align: center;
+}
+
+/* ── Card 1: Golden Night ── */
+.ec1 { box-shadow: 0 20px 60px rgba(212,175,55,.25), 0 0 0 1px rgba(212,175,55,.25); }
+.ec1:hover { box-shadow: 0 30px 80px rgba(212,175,55,.45), 0 0 0 1px rgba(212,175,55,.5) !important; }
+.ec1 .ec-bg { position:absolute;inset:0;background:linear-gradient(135deg,#0A1628 0%,#1A2C4E 50%,#0A1628 100%); }
+.ec1 .ec-border { position:absolute;inset:12px;border:1px solid rgba(212,175,55,.3);border-radius:12px;pointer-events:none; }
+.ec1 .ec-corner { position:absolute;width:24px;height:24px;border-color:#D4AF37;border-style:solid;opacity:.65; }
+.ec1 .ec-corner.tl{top:18px;left:18px;border-width:1.5px 0 0 1.5px;}
+.ec1 .ec-corner.tr{top:18px;right:18px;border-width:1.5px 1.5px 0 0;}
+.ec1 .ec-corner.bl{bottom:18px;left:18px;border-width:0 0 1.5px 1.5px;}
+.ec1 .ec-corner.br{bottom:18px;right:18px;border-width:0 1.5px 1.5px 0;}
+.ec1 .ec-crescent { font-size:52px;animation:ecMoon 3.5s ease-in-out infinite;display:block;margin-bottom:12px;filter:drop-shadow(0 0 16px rgba(212,175,55,.6)); }
+@keyframes ecMoon{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-10px) rotate(4deg)}}
+.ec1 .ec-title-ar { font-family:"Amiri",serif;font-size:1.8rem;color:#D4AF37;text-shadow:0 0 20px rgba(212,175,55,.6);margin-bottom:4px;animation:ecGlow1 2.5s ease-in-out infinite; }
+@keyframes ecGlow1{0%,100%{text-shadow:0 0 15px rgba(212,175,55,.4)}50%{text-shadow:0 0 35px rgba(212,175,55,.9),0 0 55px rgba(212,175,55,.3)}}
+.ec1 .ec-title-bn { font-family:"Noto Serif Bengali",serif;font-size:1.1rem;color:rgba(245,225,122,.85);margin-bottom:16px; }
+.ec1 .ec-divider { width:60px;height:1px;background:linear-gradient(90deg,transparent,#D4AF37,transparent);margin:10px auto 16px; }
+.ec1 .ec-quote { font-family:"Cormorant Garamond",serif;font-style:italic;font-size:.82rem;color:rgba(255,255,255,.6);line-height:1.85;max-width:230px; }
+.ec1 .ec-stars { position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none; }
+.ec1 .ec-star { position:absolute;color:#D4AF37;font-size:8px;opacity:0;animation:ecTwink ease-in-out infinite; }
+@keyframes ecTwink{0%,100%{opacity:0;transform:scale(.5)}50%{opacity:.75;transform:scale(1.2)}}
+.ec1 .ec-particle { position:absolute;width:3px;height:3px;border-radius:50%;background:#D4AF37;animation:ecPart linear infinite;opacity:0; }
+@keyframes ecPart{0%{transform:translateY(100%) translateX(0);opacity:0}10%{opacity:.8}90%{opacity:.4}100%{transform:translateY(-180px) translateX(20px);opacity:0}}
+
+/* ── Card 2: Rose & Emerald ── */
+.ec2 { box-shadow: 0 20px 60px rgba(194,67,106,.25), 0 0 0 1px rgba(194,67,106,.25); }
+.ec2:hover { box-shadow: 0 30px 80px rgba(194,67,106,.45), 0 0 0 1px rgba(194,67,106,.5) !important; }
+.ec2 .ec-bg { position:absolute;inset:0;background:linear-gradient(160deg,#1a0a12 0%,#2d1520 40%,#0d2015 100%); }
+.ec2 .ec-pattern { position:absolute;inset:0;opacity:.05;background-image:repeating-linear-gradient(45deg,#C2436A 0,#C2436A 1px,transparent 0,transparent 50%),repeating-linear-gradient(-45deg,#1A6B3C 0,#1A6B3C 1px,transparent 0,transparent 50%);background-size:28px 28px; }
+.ec2 .ec-flower { font-size:62px;animation:ecFlower 8s linear infinite;display:block;margin-bottom:12px;filter:drop-shadow(0 0 14px rgba(194,67,106,.5)); }
+@keyframes ecFlower{0%{transform:rotate(0deg) scale(1)}25%{transform:rotate(90deg) scale(1.08)}50%{transform:rotate(180deg) scale(1)}75%{transform:rotate(270deg) scale(1.08)}100%{transform:rotate(360deg) scale(1)}}
+.ec2 .ec-title-main { font-family:"Amiri",serif;font-size:2rem;background:linear-gradient(135deg,#C2436A,#F5A0B8,#1A6B3C,#7DD4A0);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;background-size:200% auto;animation:ecShimmer2 3s ease-in-out infinite; }
+@keyframes ecShimmer2{0%{background-position:0% center}50%{background-position:100% center}100%{background-position:0% center}}
+.ec2 .ec-sub { font-size:.88rem;color:rgba(122,212,160,.75);margin-top:4px;margin-bottom:14px; }
+.ec2 .ec-ornament { color:#C2436A;font-size:1.1rem;letter-spacing:7px;margin:8px 0 14px;animation:ecOrn2 2s ease-in-out infinite; }
+@keyframes ecOrn2{0%,100%{letter-spacing:7px;opacity:.6}50%{letter-spacing:11px;opacity:1}}
+.ec2 .ec-quote { font-family:"Noto Serif Bengali",serif;font-style:italic;font-size:.8rem;color:rgba(255,255,255,.58);line-height:1.85;max-width:230px; }
+.ec2 .ec-petal { position:absolute;border-radius:50% 0 50% 0;animation:ecPetal linear infinite;opacity:0; }
+@keyframes ecPetal{0%{transform:translateY(-20px) rotate(0deg);opacity:0}10%{opacity:.6}90%{opacity:.3}100%{transform:translateY(440px) rotate(360deg) translateX(35px);opacity:0}}
+
+/* ── Card 3: Teal Serenity ── */
+.ec3 { box-shadow: 0 20px 60px rgba(13,110,110,.3), 0 0 0 1px rgba(13,110,110,.3); }
+.ec3:hover { box-shadow: 0 30px 80px rgba(13,110,110,.5), 0 0 0 1px rgba(13,110,110,.55) !important; }
+.ec3 .ec-bg { position:absolute;inset:0;background:linear-gradient(135deg,#030d14 0%,#061820 50%,#050d0d 100%); }
+.ec3 .ec-ripple { position:absolute;border-radius:50%;border:1px solid rgba(13,110,110,.4);animation:ecRipple ease-out infinite;opacity:0;top:50%;left:50%;} 
+.ec3 .ec-ripple.r1{width:100px;height:100px;margin:-50px 0 0 -50px;animation-duration:3s;}
+.ec3 .ec-ripple.r2{width:100px;height:100px;margin:-50px 0 0 -50px;animation-duration:3s;animation-delay:1s;}
+.ec3 .ec-ripple.r3{width:100px;height:100px;margin:-50px 0 0 -50px;animation-duration:3s;animation-delay:2s;}
+@keyframes ecRipple{0%{transform:scale(0);opacity:.8}100%{transform:scale(3.5);opacity:0}}
+.ec3 .ec-lantern { font-size:58px;display:block;margin-bottom:12px;animation:ecSwing 3s ease-in-out infinite;transform-origin:top center;filter:drop-shadow(0 0 16px rgba(13,190,190,.5)); }
+@keyframes ecSwing{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
+.ec3 .ec-title-main { font-family:"Amiri",serif;font-size:1.95rem;color:#4DCDCD;animation:ecGlow3 2.5s ease-in-out infinite; }
+@keyframes ecGlow3{0%,100%{text-shadow:0 0 18px rgba(77,205,205,.4);color:#4DCDCD}50%{text-shadow:0 0 38px rgba(77,205,205,.8),0 0 60px rgba(77,205,205,.3);color:#8FFFFF}}
+.ec3 .ec-sub { font-size:.88rem;color:rgba(77,205,205,.65);margin-bottom:18px; }
+.ec3 .ec-quote { font-family:"Noto Serif Bengali",serif;font-style:italic;font-size:.8rem;color:rgba(200,240,240,.58);line-height:1.85;max-width:230px; }
+.ec3 .ec-divider { width:60px;height:1px;background:linear-gradient(90deg,transparent,#4DCDCD,transparent);margin:10px auto 16px; }
+.ec3 .ec-dots { position:absolute;bottom:20px;left:50%;transform:translateX(-50%);display:flex;gap:5px; }
+.ec3 .ec-dot { width:4px;height:4px;border-radius:50%;background:#4DCDCD;opacity:.5;animation:ecDotWave 1.4s ease-in-out infinite; }
+.ec3 .ec-dot:nth-child(2){animation-delay:.15s;}
+.ec3 .ec-dot:nth-child(3){animation-delay:.3s;}
+.ec3 .ec-dot:nth-child(4){animation-delay:.45s;}
+.ec3 .ec-dot:nth-child(5){animation-delay:.6s;}
+@keyframes ecDotWave{0%,100%{transform:translateY(0);opacity:.5}50%{transform:translateY(-5px);opacity:1}}
+
+/* ── Card 4: Royal Purple Aurora ── */
+.ec4 { box-shadow: 0 20px 60px rgba(120,60,200,.3), 0 0 0 1px rgba(150,100,255,.2); }
+.ec4:hover { box-shadow: 0 30px 80px rgba(120,60,200,.5), 0 0 0 1px rgba(180,130,255,.4) !important; }
+.ec4 .ec-bg { position:absolute;inset:0;background:linear-gradient(145deg,#0d0520 0%,#1a0940 35%,#0a1535 65%,#180535 100%); }
+.ec4 .ec-aurora { position:absolute;width:200%;height:60%;border-radius:50%;filter:blur(35px);opacity:.15;animation:ecAurora ease-in-out infinite; }
+.ec4 .ec-aurora.a1{background:linear-gradient(90deg,#7b2fff,#bf5fff,#5b3fff);top:10%;left:-50%;animation-duration:7s;}
+.ec4 .ec-aurora.a2{background:linear-gradient(90deg,#2f5fff,#7bafff,#2fbfff);top:30%;left:-20%;animation-duration:9s;animation-delay:2s;opacity:.1;}
+@keyframes ecAurora{0%,100%{transform:translateX(0) scaleY(1)}50%{transform:translateX(12%) scaleY(1.25)}}
+.ec4 .ec-mandala { width:120px;height:120px;margin-bottom:14px;animation:ecMandalaSpin 20s linear infinite; }
+@keyframes ecMandalaSpin{to{transform:rotate(360deg)}}
+.ec4 .ec-mandala svg { width:100%;height:100%;filter:drop-shadow(0 0 12px rgba(150,100,255,.55)); }
+.ec4 .ec-title-main { font-family:"Amiri",serif;font-size:1.9rem;color:#c8aaff;animation:ecGlow4 3s ease-in-out infinite;margin-bottom:5px; }
+@keyframes ecGlow4{0%,100%{text-shadow:0 0 18px rgba(150,100,255,.5)}50%{text-shadow:0 0 40px rgba(180,130,255,.9),0 0 65px rgba(150,100,255,.4)}}
+.ec4 .ec-sub { font-size:.85rem;color:rgba(200,170,255,.65);margin-bottom:14px;letter-spacing:1px; }
+.ec4 .ec-gem-div { display:flex;align-items:center;gap:6px;margin:8px 0 14px; }
+.ec4 .ec-gem-line { width:38px;height:1px;background:linear-gradient(90deg,transparent,rgba(150,100,255,.55)); }
+.ec4 .ec-gem-line.r { background:linear-gradient(90deg,rgba(150,100,255,.55),transparent); }
+.ec4 .ec-gem { font-size:10px;color:#c8aaff;animation:ecGemPulse 2s ease-in-out infinite; }
+@keyframes ecGemPulse{0%,100%{transform:scale(1);opacity:.7}50%{transform:scale(1.4);opacity:1}}
+.ec4 .ec-quote { font-family:"Cormorant Garamond",serif;font-style:italic;font-size:.82rem;color:rgba(210,190,255,.6);line-height:1.85;max-width:230px; }
+.ec4 .ec-orb { position:absolute;border-radius:50%;filter:blur(18px);animation:ecOrbFloat ease-in-out infinite;pointer-events:none; }
+@keyframes ecOrbFloat{0%,100%{transform:translate(0,0);opacity:.35}50%{transform:translate(8px,-12px);opacity:.6}}
+
+/* ── Card 5: Midnight Garden ── */
+.ec5 { box-shadow: 0 20px 60px rgba(20,120,80,.3), 0 0 0 1px rgba(40,180,120,.22); }
+.ec5:hover { box-shadow: 0 30px 80px rgba(20,120,80,.5), 0 0 0 1px rgba(60,200,140,.42) !important; }
+.ec5 .ec-bg { position:absolute;inset:0;background:radial-gradient(ellipse at 30% 20%,#051f10 0%,#020e08 60%,#041510 100%); }
+.ec5 .ec-vine { position:absolute;opacity:.18;pointer-events:none; }
+.ec5 .ec-firefly { position:absolute;width:3px;height:3px;border-radius:50%;background:#7fffb8;box-shadow:0 0 6px 2px rgba(100,255,160,.6);animation:ecFF ease-in-out infinite;opacity:0; }
+@keyframes ecFF{0%{transform:translate(0,0) scale(.8);opacity:0}15%{opacity:1}50%{transform:translate(var(--fx),var(--fy)) scale(1.3);opacity:.9}85%{opacity:.5}100%{transform:translate(calc(var(--fx)*1.4),calc(var(--fy)*-.4)) scale(.6);opacity:0}}
+.ec5 .ec-bloom { font-size:68px;display:block;margin-bottom:14px;animation:ecBloom5 4s ease-in-out infinite;filter:drop-shadow(0 0 18px rgba(40,200,120,.5)); }
+@keyframes ecBloom5{0%,100%{transform:scale(1) rotate(-3deg)}50%{transform:scale(1.07) rotate(3deg)}}
+.ec5 .ec-title-main { font-family:"Amiri",serif;font-size:1.95rem;background:linear-gradient(135deg,#4dffaa,#a8ffdc,#2dcc80);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;background-size:200% auto;animation:ecGreenShimmer 3s linear infinite; }
+@keyframes ecGreenShimmer{0%{background-position:0% center}100%{background-position:200% center}}
+.ec5 .ec-sub { font-size:.85rem;color:rgba(100,230,160,.6);margin-bottom:14px;letter-spacing:1px; }
+.ec5 .ec-nature-div { display:flex;align-items:center;gap:5px;margin:8px 0 14px;font-size:12px;animation:ecNatDiv 3s ease-in-out infinite; }
+@keyframes ecNatDiv{0%,100%{opacity:.6;letter-spacing:5px}50%{opacity:1;letter-spacing:8px}}
+.ec5 .ec-quote { font-family:"Cormorant Garamond",serif;font-style:italic;font-size:.82rem;color:rgba(160,240,200,.58);line-height:1.85;max-width:230px; }
+.ec5 .ec-arch { position:absolute;bottom:0;left:0;width:100%;height:55px;pointer-events:none;opacity:.12; }
+
+/* click burst */
+.ec-burst { position:absolute;border-radius:50%;pointer-events:none;animation:ecBurstOut .55s ease forwards;z-index:30; }
+@keyframes ecBurstOut{0%{transform:scale(0);opacity:.6}100%{transform:scale(5);opacity:0}}
+
+/* POEM */
+.poem-wrap{max-width:570px;text-align:center;}
+.poem-eye{font-family:"Cinzel",serif;font-size:.58rem;letter-spacing:6px;color:rgba(200,169,110,.28);text-transform:uppercase;margin-bottom:2.5rem;}
+.poem-body{margin-bottom:3.8rem;}
+.pl{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:clamp(1rem,3.2vw,1.45rem);line-height:2.1;display:block;opacity:0;transform:translateY(9px);transition:all .72s ease;}
+.pl.visible{opacity:1;transform:translateY(0);}
+.pl-gold{color:var(--gold-l);}
+.pl-rose{color:var(--rose-l);}
+.pl-silver{color:var(--silver);}
+.pl-spacer{height:1rem;}
+.poem-seal{display:flex;flex-direction:column;align-items:center;gap:1.1rem;}
+.ps-moon{font-size:3.5rem;animation:mfloat 4s ease-in-out infinite;filter:drop-shadow(0 0 22px rgba(200,169,110,.5));}
+.ps-row{display:flex;align-items:center;gap:.75rem;}
+.ps-line{height:1px;width:40px;background:rgba(200,169,110,.22);}
+.ps-txt{font-family:"Cinzel",serif;font-size:.52rem;letter-spacing:4px;color:rgba(200,169,110,.3);}
+.ps-arabic{font-family:serif;font-size:1.6rem;color:rgba(200,169,110,.38);margin-top:.2rem;}
+
+/* REVEAL SYSTEM */
+[data-reveal]{opacity:0;transition:opacity .9s ease,transform .9s cubic-bezier(.22,1,.36,1);}
+[data-reveal="fade-up"]{transform:translateY(34px);}
+[data-reveal="fade-down"]{transform:translateY(-22px);}
+[data-reveal="scale-in"]{transform:scale(.85);}
+[data-reveal].visible{opacity:1;transform:none;}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+
+/* RESPONSIVE */
+@media(max-width:720px){
+  .section{padding:65px 16px;}
+  .quotes-grid{grid-template-columns:1fr;}
+  .qt-large,.qt-wide{grid-row:auto;grid-column:auto;}
+  .duas-grid{grid-template-columns:1fr 1fr;}
+  .letter-card{padding:36px 22px;}
+  .eid-card{padding:40px 24px;}
+  .moon-wrap{width:185px;height:185px;}
+  .moon-emoji{font-size:5.8rem;}
+  .hero-bg-text{font-size:clamp(8rem,28vw,14rem);}
+  .ec{width:calc(100% - 16px);max-width:340px;}
+  #s-eid-cards{padding:70px 16px 60px;}
+}
+@media(max-width:480px){
+  .duas-grid{grid-template-columns:1fr;}
+  .letter-card{padding:28px 16px;}
+  .lc-bigq{display:none;}
+}
+@media(max-width:360px){
+  .card-icons{letter-spacing:5px;}
+  .card-arabic{font-size:1.8rem;}
+}
+</style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="loader-inner">
+    <div class="loader-ring r3"></div>
+    <div class="loader-ring r2"></div>
+    <div class="loader-ring r1"></div>
+    <div class="loader-moon">🌙</div>
+    <p class="loader-bismillah">بِسْمِ اللّٰهِ</p>
+    <p class="loader-text">Surprise Loading...</p>
+    <div class="loader-progress"><div class="loader-bar" id="lpBar"></div></div>
+  </div>
+</div>
+
+<!-- CURSOR -->
+<div class="cursor-core" id="cursorCore"></div>
+<div class="cursor-halo" id="cursorHalo"></div>
+
+<!-- BG CANVAS -->
+<canvas id="bgCanvas"></canvas>
+<div class="noise-overlay"></div>
+
+<main>
+
+  <!-- ═══ SECTION 1: HERO ═══ -->
+  <section id="s-hero" class="section">
+    <div class="hero-bg-text">Eid</div>
+    <div class="ornament-row" data-reveal="fade-down">
+      <div class="orn-wing left"></div>
+      <span class="orn-gem">✦</span>
+      <div class="orn-wing right"></div>
+    </div>
+    <div class="moon-wrap" id="moonWrap" data-reveal="scale-in">
+      <div class="mc c3"></div><div class="mc c2"></div><div class="mc c1"></div>
+      <div class="morbit or2"></div><div class="morbit or1"></div>
+      <div class="moon-emoji" id="moonEmoji">🌙</div>
+      <span class="moon-hint" style="font-size:20px;color:white;">✦ Touch the Moon ✦</span>
+    </div>
+    <div class="hero-copy" data-reveal="fade-up">
+      <p class="hero-eyebrow">✦ A Celestial Wish ✦</p>
+      <h1 class="hero-title">EID MUBARAK</h1>
+      <p class="hero-arabic">عيد مبارك</p>
+      <p class="hero-sub"><em>Jinnat Jahan Mahi</em><br>Eid Mubarak</p>
+      <div class="hero-div">
+        <span class="hd-l"></span><span class="hd-gem">◆</span><span class="hd-r"></span>
+      </div>
+    </div>
+    <div class="scroll-ind" data-reveal="fade-up" style="animation-delay:3s">
+      <span class="si-txt">scroll</span>
+      <div class="si-track"><div class="si-pip"></div></div>
+    </div>
+  </section>
+
+  <!-- ═══ SECTION 2: EID CARD ═══ -->
+  <section id="s-card" class="section s-center">
+    <div class="eid-card glass-ultra" data-reveal="fade-up">
+      <div class="card-toprule"></div>
+      <p class="card-arabic">عيد مبارك</p>
+      <p class="card-trans">— Blessed Celebration —</p>
+      <div class="card-divider"><span class="cdl"></span><span class="cdd">◆</span><span class="cdl"></span></div>
+      <h2 class="card-title">ঈদ মোবারক</h2>
+      <p class="card-tagline">তোমার জীবনে আলো, শান্তি ও অফুরন্ত আনন্দ বর্ষিত হোক</p>
+      <p class="card-icons">🌙 ✨ 🕌 🌹 💫 ⭐</p>
+    </div>
+  </section>
+
+  <!-- ═══ SECTION 3: PORTRAIT ═══ -->
+  <section id="s-photo" class="section s-center">
+    <div class="portrait-scene" data-reveal="fade-up">
+      <div class="portrait-ambient"></div>
+      <div class="fd fd1">✦</div><div class="fd fd2">🌙</div>
+      <div class="fd fd3">🌹</div><div class="fd fd4">✨</div><div class="fd fd5">◆</div>
+      <div class="portrait-frame" id="portraitFrame">
+        <img class="photo-img" src="mahi.jpeg" alt="" onerror="this.style.display='none'">
+        <input type="file" id="photoInput" accept="image/*" style="display:none">
+        <div class="photo-gloss"></div>
+        <svg class="frame-svg" viewBox="0 0 340 460" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M2 46 L2 2 L46 2" stroke="rgba(200,169,110,0.8)" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M294 2 L338 2 L338 46" stroke="rgba(200,169,110,0.8)" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M2 414 L2 458 L46 458" stroke="rgba(200,169,110,0.8)" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M294 458 L338 458 L338 414" stroke="rgba(200,169,110,0.8)" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+        <div class="portrait-nametag">
+          <p class="pnt-name">Mahi</p>
+          <div class="pnt-rule"></div>
+          <p class="pnt-sub">eid mubarak ✨</p>
+        </div>
+      </div>
+    </div>
+    <div class="portrait-caption" data-reveal="fade-up">
+      <p class="pc-for"></p>
+      <p class="pc-name">Jinnat Jahan Mahi</p>
+      <div class="pc-rule"></div>
+      <p class="pc-tag">Light</p>
+    </div>
+  </section>
+
+  <!-- ═══ SECTION 4: PHILOSOPHY QUOTES ═══ -->
+  <section id="s-quotes" class="section">
+    <div class="sec-header" data-reveal="fade-up">
+      <p class="sh-eye">✦  ✦</p>
+      <h3 class="sh-title">Some True Speech</h3>
+      <p class="sh-sub">From the Inner soul</p>
+    </div>
+    <div class="quotes-grid">
+      <div class="qt-card glass-dark qt-large" data-qcard>
+        <span class="qt-num">01</span><span class="qt-mark">"</span>
+        <p class="qt-txt">যে মানুষ নিজের বুদ্ধিমত্তাকে সৌন্দর্যের মতো বহন করে — সে ঘরে প্রবেশ করলে আলো বাড়ে না, বরং ঘরটি সত্যিকারের আলো কী তা প্রথমবার বুঝতে পারে।</p>
+        <p class="qt-auth">— Friedrich Nietzsche</p><div class="qt-rule"></div>
+      </div>
+      <div class="qt-card glass-dark" data-qcard>
+        <span class="qt-num">02</span><span class="qt-mark">"</span>
+        <p class="qt-txt">কিছু মানুষ আছে যাদের উপস্থিতিতেই পরিবেশ পাল্টে যায়। তুমি সেই বিরল মানুষদের একজন।</p>
+        <p class="qt-auth">— Carl Jung</p><div class="qt-rule"></div>
+      </div>
+      <div class="qt-card glass-dark" data-qcard>
+        <span class="qt-num">03</span><span class="qt-mark">"</span>
+        <p class="qt-txt">সৌন্দর্য সবার থাকে, কিন্তু যে মানুষ সুন্দর এবং গভীরভাবে চিন্তা করতে পারে — সে পৃথিবীর সবচেয়ে বিরল উপহার।</p>
+        <p class="qt-auth">— Simone de Beauvoir</p><div class="qt-rule"></div>
+      </div>
+      <div class="qt-card glass-dark qt-wide" data-qcard>
+        <span class="qt-num">04</span><span class="qt-mark">"</span>
+        <p class="qt-txt">কিছু মানুষ এমন হয় যাদের কাছে থাকলে মনে হয় — এই মুহূর্তটি অন্যরকম, এই মানুষটি অন্যরকম। তারা সেটা বোঝার চেষ্টাও করে না। এটাই তাদের সবচেয়ে বড় ক্ষমতা।</p>
+        <p class="qt-auth">— Albert Camus</p><div class="qt-rule"></div>
+      </div>
+      <div class="qt-card glass-dark" data-qcard>
+        <span class="qt-num">05</span><span class="qt-mark">"</span>
+        <p class="qt-txt">যে নারী নিজের মনকে ভালোবাসে, সে পৃথিবীকে ভয় পায় না — এবং পৃথিবী তাকে ভুলতে পারে না।</p>
+        <p class="qt-auth">— Khalil Gibran</p><div class="qt-rule"></div>
+      </div>
+      <div class="qt-card glass-dark" data-qcard>
+        <span class="qt-num">06</span><span class="qt-mark">"</span>
+        <p class="qt-txt">বিশ্বের সবচেয়ে দুর্লভ সমন্বয় হলো — একটি তীক্ষ্ণ বুদ্ধি এবং একটি কোমল হৃদয়। তুমি সেই সমন্বয়।</p>
+        <p class="qt-auth">— Rumi</p><div class="qt-rule"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ SECTION 5: THE LETTER ═══ -->
+  <section id="s-letter" class="section s-center">
+    <div class="letter-wrap" data-reveal="fade-up">
+      <div class="letter-header">
+        <div class="lh-icon">💌</div>
+        <p class="lh-label">✦ একটি চিঠি — শুভাকাঙ্ক্ষীর থেকে ✦</p>
+      </div>
+      <div class="letter-card glass-parchment">
+        <div class="lc-toprule"></div>
+        <div class="lc-watermark">🌙</div>
+        <div class="lc-bigq">"</div>
+        <p class="letter-to"><span class="lt-name">Mahi</span>,</p>
+        <div class="lt-underline"></div>
+        <p class="letter-p lp1">পৃথিবীতে কিছু মানুষ আছে যারা নিজের অজান্তেই অন্যের জীবনে <span class="lhi">গভীর ছাপ</span> রেখে যায়। তারা বড় কিছু করে না — শুধু তারা যেভাবে হাঁটে, যেভাবে চিন্তা করে, যেভাবে কথা বলে — সেটাই যথেষ্ট। তুমি সেই মানুষদের একজন।</p>
+        <p class="letter-p lp2">I wish, <span class="lrose">তোমার এই গুণগুলো</span> আছে, শুধু তোমার নিজের জন্য নয়, এটা তোমার চারপাশের মানুষের জন্যও একটা অনুপ্রেরণা।</p>
+        <div class="letter-div"><div class="ldl"></div><span>🌹</span><div class="ldl"></div></div>
+        <p class="letter-p lp3">তুমি যেখানে থাকো, সেখানকার পরিবেশ একটু <span class="lhi">ভিন্ন হয়ে যায়</span>। এটা অনুভব করা যায়, ব্যাখ্যা করা যায় না। এমন মানুষ বিরল।</p>
+        <p class="letter-p lp4">এই ঈদে তোমার জন্য দোয়া হলো — তুমি সুস্থ থাকো, তোমার জীবনের প্রতিটি <span class="lrose">স্বপ্ন পূরণ হোক</span>, এবং তুমি যে বিশেষ আলোটা বহন করো — সেটা যেন কখনো নিভে না যায়।</p>
+        <div class="letter-from" data-lf>
+          <p class="lf-label">তোমার শুভাকাঙ্ক্ষী</p>
+          <p class="lf-name">Raju🌙</p>
+          <span class="lf-seal">✦</span>
+        </div>
+        <div class="lc-bottomrule"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ SECTION 6: DUAS ═══ -->
+  <section id="s-duas" class="section">
+    <div class="sec-header" data-reveal="fade-up">
+      <p class="sh-eye">✦ ঈদের দোয়া ✦</p>
+      <h3 class="sh-title">তোমার জন্য প্রার্থনা</h3>
+    </div>
+    <div class="duas-grid">
+      <div class="dua-card glass-dark" data-dcard><div class="dc-glow"></div><span class="dc-icon">☀️</span><h4 class="dc-title">সুখ ও প্রশান্তি</h4><p class="dc-txt">তোমার প্রতিটি সকাল যেন নতুন আশা নিয়ে আসে, প্রতিটি রাত কৃতজ্ঞতায় পূর্ণ হয়।</p></div>
+      <div class="dua-card glass-dark" data-dcard><div class="dc-glow"></div><span class="dc-icon">🌙</span><h4 class="dc-title">রহমত ও বরকত</h4><p class="dc-txt">আল্লাহর অশেষ রহমত তোমার জীবনের প্রতিটি পথে আলো হয়ে থাকুক।</p></div>
+      <div class="dua-card glass-dark" data-dcard><div class="dc-glow"></div><span class="dc-icon">🌹</span><h4 class="dc-title">সুরক্ষা ও সুস্বাস্থ্য</h4><p class="dc-txt">তুমি সুস্থ থাকো, নিরাপদ থাকো — তোমার ওপর কোনো কষ্ট না আসুক।</p></div>
+      <div class="dua-card glass-dark" data-dcard><div class="dc-glow"></div><span class="dc-icon">⭐</span><h4 class="dc-title">স্বপ্ন ও সাফল্য</h4><p class="dc-txt">তোমার সমস্ত স্বপ্ন যেন বাস্তব হয় — একে একে, নিজের সময়ে।</p></div>
+      <div class="dua-card glass-dark" data-dcard><div class="dc-glow"></div><span class="dc-icon">💫</span><h4 class="dc-title">জ্ঞান ও প্রজ্ঞা</h4><p class="dc-txt">তোমার মেধা আরো শাণিত হোক — তুমি যা অর্জন করতে চাও, সব পাও।</p></div>
+      <div class="dua-card glass-dark" data-dcard><div class="dc-glow"></div><span class="dc-icon">🕌</span><h4 class="dc-title">ঈমান ও শুকর</h4><p class="dc-txt">তোমার হৃদয়ে সবসময় আল্লাহর জন্য কৃতজ্ঞতা থাকুক — এটাই সবচেয়ে বড় ধন।</p></div>
+    </div>
+  </section>
+
+  <!-- ═══ SECTION 7: EID CARDS GALLERY (5 CARDS) ═══ -->
+  <section id="s-eid-cards" class="section">
+    <div class="eid-cards-section-header" data-reveal="fade-up">
+      <span class="ecs-eye">✦ Special Gift✦</span>
+      <h2>Some Eid card</h2>
+      <p>wishes For You</p>
+    </div>
+
+    <div class="cards-gallery-wrap">
+      <!-- ROW 1: Cards 1, 2, 3 -->
+      <div class="cards-row">
+
+        <!-- CARD 1: GOLDEN NIGHT -->
+        <div class="ec ec1" id="ec1">
+          <div class="ec-bg"></div>
+          <div class="ec-border"></div>
+          <div class="ec-corner tl"></div><div class="ec-corner tr"></div>
+          <div class="ec-corner bl"></div><div class="ec-corner br"></div>
+          <div class="ec-stars" id="ec1stars"></div>
+          <div id="ec1parts"></div>
+          <div class="ec-inner">
+            <span class="ec-crescent">🌙</span>
+            <div class="ec-title-ar">عِيدٌ مُبَارَكٌ</div>
+            <div class="ec-title-bn">ঈদ মুবারক</div>
+            <div class="ec-divider"></div>
+            <div class="ec-quote">"ঈদের আনন্দ ছড়িয়ে পড়ুক<br>প্রতিটি ঘরে ঘরে,<br>ভালোবাসা আর শান্তি আসুক<br>সবার জীবন ভরে।"</div>
+          </div>
+        </div>
+
+        <!-- CARD 2: ROSE & EMERALD -->
+        <div class="ec ec2" id="ec2">
+          <div class="ec-bg"></div>
+          <div class="ec-pattern"></div>
+          <div id="ec2petals"></div>
+          <div class="ec-inner">
+            <span class="ec-flower">🌸</span>
+            <div class="ec-title-main">ঈদ মুবারক</div>
+            <div class="ec-sub">খুশির দিন এসেছে</div>
+            <div class="ec-ornament">✦ ✦ ✦</div>
+            <div class="ec-quote">"রমজানের সিয়াম শেষে<br>ঈদের চাঁদ উঠেছে হেসে,<br>আনন্দের এই পবিত্র দিনে<br>থাকুন সুখে সবার কাছে।"</div>
+          </div>
+        </div>
+
+        <!-- CARD 3: TEAL SERENITY -->
+        <div class="ec ec3" id="ec3">
+          <div class="ec-bg"></div>
+          <div class="ec-ripple r1"></div><div class="ec-ripple r2"></div><div class="ec-ripple r3"></div>
+          <div class="ec-inner">
+            <span class="ec-lantern">🏮</span>
+            <div class="ec-title-main">ঈদ মুবারক</div>
+            <div class="ec-sub">Eid ul-Fitr</div>
+            <div class="ec-divider"></div>
+            <div class="ec-quote">"আল্লাহর রহমতে ভরা<br>এই পবিত্র ঈদের দিন,<br>সকল দুঃখ দূরে সরে<br>হোক জীবন রঙিন।"</div>
+          </div>
+          <div class="ec-dots">
+            <div class="ec-dot"></div><div class="ec-dot"></div><div class="ec-dot"></div>
+            <div class="ec-dot"></div><div class="ec-dot"></div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ROW 2: Cards 4, 5 -->
+      <div class="cards-row">
+
+        <!-- CARD 4: ROYAL PURPLE AURORA -->
+        <div class="ec ec4" id="ec4">
+          <div class="ec-bg"></div>
+          <div class="ec-aurora a1"></div>
+          <div class="ec-aurora a2"></div>
+          <div class="ec-orb" style="width:50px;height:50px;background:rgba(120,60,220,.28);top:15%;left:8%;animation-duration:5s;"></div>
+          <div class="ec-orb" style="width:32px;height:32px;background:rgba(60,100,220,.22);bottom:18%;right:10%;animation-duration:7s;animation-delay:1.5s;"></div>
+          <div class="ec-inner">
+            <div class="ec-mandala">
+              <svg viewBox="0 0 160 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="80" cy="80" r="70" stroke="rgba(150,100,255,0.3)" stroke-width="1"/>
+                <circle cx="80" cy="80" r="55" stroke="rgba(150,100,255,0.2)" stroke-width="1" stroke-dasharray="4 4"/>
+                <circle cx="80" cy="80" r="38" stroke="rgba(180,130,255,0.35)" stroke-width="1"/>
+                <circle cx="80" cy="80" r="20" stroke="rgba(200,160,255,0.4)" stroke-width="1.5"/>
+                <polygon points="80,10 90,70 140,80 90,90 80,150 70,90 20,80 70,70" fill="rgba(150,100,255,0.08)" stroke="rgba(180,130,255,0.4)" stroke-width="0.8"/>
+                <ellipse cx="80" cy="48" rx="6" ry="14" fill="rgba(180,120,255,0.15)" stroke="rgba(180,120,255,0.4)" stroke-width="0.6"/>
+                <ellipse cx="80" cy="112" rx="6" ry="14" fill="rgba(180,120,255,0.15)" stroke="rgba(180,120,255,0.4)" stroke-width="0.6"/>
+                <ellipse cx="48" cy="80" rx="14" ry="6" fill="rgba(180,120,255,0.15)" stroke="rgba(180,120,255,0.4)" stroke-width="0.6"/>
+                <ellipse cx="112" cy="80" rx="14" ry="6" fill="rgba(180,120,255,0.15)" stroke="rgba(180,120,255,0.4)" stroke-width="0.6"/>
+                <circle cx="80" cy="80" r="8" fill="rgba(200,160,255,0.3)" stroke="rgba(220,190,255,0.6)" stroke-width="1"/>
+                <circle cx="80" cy="80" r="3" fill="rgba(220,190,255,0.8)"/>
+              </svg>
+            </div>
+            <div class="ec-title-main">ঈদ মুবারক</div>
+            <div class="ec-sub">আনন্দময় ঈদ হোক</div>
+            <div class="ec-gem-div">
+              <div class="ec-gem-line"></div>
+              <span class="ec-gem">◆</span><span class="ec-gem" style="animation-delay:.4s;font-size:8px;">◆</span><span class="ec-gem" style="animation-delay:.8s;">◆</span>
+              <div class="ec-gem-line r"></div>
+            </div>
+            <div class="ec-quote">"ঈদের এই মুহূর্তে মনে পড়ে<br>প্রিয় সব মুখের কথা,<br>দূরে থেকেও কাছে আছি<br>হৃদয়ের গভীরে সর্বদা।"</div>
+          </div>
+        </div>
+
+        <!-- CARD 5: MIDNIGHT GARDEN -->
+        <div class="ec ec5" id="ec5">
+          <div class="ec-bg"></div>
+          <svg class="ec-vine" style="top:0;left:0;width:100%;height:100%;" viewBox="0 0 300 420" preserveAspectRatio="none">
+            <path d="M8,0 Q25,70 12,140 Q0,210 20,280 Q35,350 15,420" stroke="rgba(40,160,80,0.5)" stroke-width="1.5" fill="none"/>
+            <path d="M292,0 Q275,90 288,180 Q300,270 278,350 Q265,400 285,420" stroke="rgba(40,160,80,0.5)" stroke-width="1.5" fill="none"/>
+            <ellipse cx="14" cy="70" rx="10" ry="5" transform="rotate(-30 14 70)" fill="rgba(40,160,80,0.2)" stroke="rgba(60,180,100,0.4)" stroke-width="0.6"/>
+            <ellipse cx="10" cy="150" rx="9" ry="4" transform="rotate(40 10 150)" fill="rgba(40,160,80,0.2)" stroke="rgba(60,180,100,0.4)" stroke-width="0.6"/>
+            <ellipse cx="18" cy="230" rx="10" ry="4" transform="rotate(-20 18 230)" fill="rgba(40,160,80,0.2)" stroke="rgba(60,180,100,0.4)" stroke-width="0.6"/>
+            <ellipse cx="285" cy="90" rx="10" ry="5" transform="rotate(30 285 90)" fill="rgba(40,160,80,0.2)" stroke="rgba(60,180,100,0.4)" stroke-width="0.6"/>
+            <ellipse cx="292" cy="190" rx="9" ry="4" transform="rotate(-35 292 190)" fill="rgba(40,160,80,0.2)" stroke="rgba(60,180,100,0.4)" stroke-width="0.6"/>
+          </svg>
+          <div id="ec5fireflies"></div>
+          <svg class="ec-arch" viewBox="0 0 300 55" preserveAspectRatio="none">
+            <path d="M0,55 Q35,10 70,35 Q105,55 150,15 Q195,0 230,30 Q265,50 300,12 L300,55 Z" fill="rgba(40,160,80,0.45)"/>
+          </svg>
+          <div class="ec-inner">
+            <span class="ec-bloom">🌿</span>
+            <div class="ec-title-main">ঈদ মুবারক</div>
+            <div class="ec-sub">সবুজ শান্তির ঈদ</div>
+            <div class="ec-nature-div"><span style="color:rgba(100,230,160,0.75)">🍃 &nbsp; 🌙 &nbsp; 🍃</span></div>
+            <div class="ec-quote">"প্রকৃতির সবুজ ছায়ার মতো<br>শান্তিময় হোক এই ঈদ,<br>পাখির গানের মতো ছড়িয়ে পড়ুক<br>আনন্দের সুর নিরবধি।"</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ SECTION 8: POEM ═══ -->
+  <section id="s-poem" class="section s-center">
+    <div class="poem-wrap" data-reveal="fade-up">
+      <p class="poem-eye">✦ শেষ কথা ✦</p>
+      <div class="poem-body">
+        <span class="pl pl-silver" data-pline>ঈদের চাঁদ উঠলে,</span>
+        <span class="pl pl-rose" data-pline>রাতগুলো যেন একটু নরম হয়ে যায়।।</span>
+        <span class="pl pl-silver" data-pline>এই সময়টায় মনে হয়,</span>
+        <span class="pl pl-gold" data-pline>কিছু মানুষ আছে</span>
+        <span class="pl pl-spacer" data-pline>&nbsp;</span>
+        <span class="pl pl-silver" data-pline>যাদের ভেতরের সৌন্দর্য,</span>
+        <span class="pl pl-rose" data-pline>শব্দে বোঝানো যায় না।।</span>
+        <span class="pl pl-gold" data-pline>তারা খুব সাধারণভাবেই থাকে,
+তবুও তাদের মধ্যে এক ধরনের আলাদা শান্তি থাকে।
+
+EID MUBARAK 🌙</span>
+      </div>
+      <div class="poem-seal" data-reveal="fade-up">
+        <div class="ps-moon">🌙</div>
+        <div class="ps-row">
+          <div class="ps-line"></div>
+          <p class="ps-txt">Eid Mubarak — always &amp; forever</p>
+          <div class="ps-line"></div>
+        </div>
+        <p class="ps-arabic">عيد مبارك</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<script>
+'use strict';
+
+/* ── 1. LOADER ── */
+(function(){
+  const bar=document.getElementById('lpBar'),loader=document.getElementById('loader');
+  if(!loader)return;
+  let p=0;
+  const tick=setInterval(()=>{p+=Math.random()*14;if(p>=100){p=100;clearInterval(tick);}bar.style.width=p+'%';},90);
+  window.addEventListener('load',()=>{p=100;bar.style.width='100%';setTimeout(()=>loader.classList.add('hide'),460);});
+})();
+
+/* ── 2. CURSOR ── */
+(function(){
+  if(!window.matchMedia('(hover:hover)').matches)return;
+  const core=document.getElementById('cursorCore'),halo=document.getElementById('cursorHalo');
+  if(!core||!halo)return;
+  let mx=innerWidth/2,my=innerHeight/2,hx=mx,hy=my;
+  document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;core.style.left=mx+'px';core.style.top=my+'px';});
+  (function lerp(){hx+=(mx-hx)*.1;hy+=(my-hy)*.1;halo.style.left=hx+'px';halo.style.top=hy+'px';requestAnimationFrame(lerp);})();
+  document.querySelectorAll('.glass-dark,.glass-ultra,.glass-parchment,.moon-wrap,.portrait-frame,.ec').forEach(el=>{
+    el.addEventListener('mouseenter',()=>halo.classList.add('expand'));
+    el.addEventListener('mouseleave',()=>halo.classList.remove('expand'));
+  });
+  document.addEventListener('mousedown',()=>halo.classList.add('press'));
+  document.addEventListener('mouseup',()=>halo.classList.remove('press'));
+})();
+
+/* ── 3. CANVAS ── */
+(function(){
+  const cv=document.getElementById('bgCanvas');if(!cv)return;
+  const cx=cv.getContext('2d');
+  let W,H,stars=[],nebulae=[];
+  function resize(){W=cv.width=innerWidth;H=cv.height=innerHeight;buildStars();buildNebulae();}
+  function buildStars(){stars=[];const n=Math.min(320,Math.floor(W*H/4500));for(let i=0;i<n;i++)stars.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.6+.2,phase:Math.random()*Math.PI*2,spd:Math.random()*.008+.002,hue:36+Math.random()*24});}
+  function buildNebulae(){nebulae=[];[{hue:220,sat:55,x:.5,y:.25,rx:.55,ry:.28},{hue:280,sat:40,x:.8,y:.65,rx:.35,ry:.22},{hue:180,sat:35,x:.15,y:.7,rx:.30,ry:.20},{hue:40,sat:30,x:.5,y:.45,rx:.45,ry:.35}].forEach(c=>nebulae.push({...c,phase:Math.random()*Math.PI*2,spd:.0015+Math.random()*.002}));}
+  resize();window.addEventListener('resize',resize);
+  let t=0;
+  (function draw(){
+    cx.clearRect(0,0,W,H);
+    const sky=cx.createLinearGradient(0,0,0,H);sky.addColorStop(0,'rgba(2,4,10,1)');sky.addColorStop(.5,'rgba(5,3,14,1)');sky.addColorStop(1,'rgba(8,4,16,1)');
+    cx.fillStyle=sky;cx.fillRect(0,0,W,H);
+    nebulae.forEach(n=>{const dx=Math.sin(t*n.spd+n.phase)*28;const g=cx.createRadialGradient(n.x*W+dx,n.y*H,0,n.x*W+dx,n.y*H,n.rx*W);g.addColorStop(0,`hsla(${n.hue},${n.sat}%,25%,0.065)`);g.addColorStop(.45,`hsla(${n.hue+20},${n.sat*.7}%,18%,0.04)`);g.addColorStop(1,'transparent');cx.fillStyle=g;cx.beginPath();cx.ellipse(n.x*W+dx,n.y*H,n.rx*W,n.ry*H,0,0,Math.PI*2);cx.fill();});
+    stars.forEach(s=>{const a=.14+.68*Math.abs(Math.sin(s.phase+t*s.spd));cx.beginPath();cx.arc(s.x,s.y,s.r,0,Math.PI*2);cx.fillStyle=`hsla(${s.hue},70%,87%,${a})`;cx.fill();if(s.r>1.2){cx.globalAlpha=a*.28;cx.fillStyle=`hsla(${s.hue},60%,95%,1)`;cx.fillRect(s.x-s.r*3,s.y-.5,s.r*6,1);cx.fillRect(s.x-.5,s.y-s.r*3,1,s.r*6);cx.globalAlpha=1;}});
+    t++;requestAnimationFrame(draw);
+  })();
+})();
+
+/* ── 4. FLOATING PARTICLES ── */
+(function(){
+  const set=['🌸','✨','💫','🌹','⭐','🌺','◆','✦','🌼'];
+  for(let i=0;i<24;i++){
+    const el=document.createElement('div');el.className='particle';el.textContent=set[i%set.length];
+    const drift=(Math.random()-.5)*170;
+    el.style.cssText=`left:${Math.random()*100}%;top:-30px;font-size:${10+Math.random()*8}px;--pd:${drift}px;--ps:${Math.random()*720}deg;animation-duration:${11+Math.random()*13}s;animation-delay:${Math.random()*16}s;opacity:0;`;
+    document.body.appendChild(el);
+  }
+})();
+
+/* ── 5. MOON BURST ── */
+(function(){
+  const moon=document.getElementById('moonWrap');if(!moon)return;
+  const glyphs=['💕','💖','🌙','✨','💫','🌹','💗','❤️','🌸','⭐','🌺','◆','💛'];
+  function burst(x,y){
+    const count=22;
+    for(let i=0;i<count;i++){
+      const b=document.createElement('div');b.className='hburst';b.textContent=glyphs[Math.floor(Math.random()*glyphs.length)];
+      const angle=(Math.PI*2/count)*i,dist=72+Math.random()*110;
+      b.style.cssText=`left:${x}px;top:${y}px;--hx:${Math.cos(angle)*dist}px;--hy:${Math.sin(angle)*dist}px;animation-delay:${Math.random()*.12}s;font-size:${12+Math.random()*10}px;`;
+      document.body.appendChild(b);setTimeout(()=>b.remove(),1800);
+    }
+  }
+  moon.addEventListener('click',e=>burst(e.clientX,e.clientY));
+  moon.addEventListener('touchend',e=>{const t=e.changedTouches[0];burst(t.clientX,t.clientY);},{passive:true});
+})();
+
+/* ── 6. SCROLL REVEAL ── */
+(function(){
+  const io=new IntersectionObserver(entries=>{
+    entries.forEach(en=>{if(!en.isIntersecting)return;en.target.classList.add('visible');io.unobserve(en.target);});
+  },{threshold:.1});
+  document.querySelectorAll('[data-reveal]').forEach(el=>io.observe(el));
+  document.querySelectorAll('[data-qcard]').forEach((el,i)=>{el.style.transitionDelay=(i*.12)+'s';io.observe(el);});
+  document.querySelectorAll('[data-dcard]').forEach((el,i)=>{el.style.transitionDelay=(i*.1)+'s';io.observe(el);});
+  document.querySelectorAll('.letter-p').forEach((el,i)=>{el.style.transitionDelay=(i*.19)+'s';io.observe(el);});
+  const lf=document.querySelector('[data-lf]');if(lf)io.observe(lf);
+  document.querySelectorAll('[data-pline]').forEach((el,i)=>{el.style.transitionDelay=(i*.16)+'s';io.observe(el);});
+  document.querySelectorAll('.sec-header').forEach(el=>io.observe(el));
+
+  /* Eid gallery cards reveal */
+  const ecIo=new IntersectionObserver(entries=>{
+    entries.forEach(en=>{if(en.isIntersecting){en.target.classList.add('visible');ecIo.unobserve(en.target);}});
+  },{threshold:.12});
+  document.querySelectorAll('.ec').forEach((el,i)=>{
+    el.style.transitionDelay=(i*.14)+'s';
+    ecIo.observe(el);
+  });
+  document.querySelectorAll('.eid-cards-section-header').forEach(el=>io.observe(el));
+})();
+
+/* ── 7. PARALLAX ── */
+(function(){
+  const bg=document.querySelector('.hero-bg-text');if(!bg)return;
+  let ticking=false;
+  window.addEventListener('scroll',()=>{if(ticking)return;ticking=true;requestAnimationFrame(()=>{bg.style.transform=`translate(-50%, calc(-50% + ${window.scrollY*.18}px))`;ticking=false;});},{passive:true});
+})();
+
+/* ── 8. EID CARDS ANIMATIONS ── */
+(function(){
+  /* Stars for card 1 */
+  const s1=document.getElementById('ec1stars');
+  if(s1){
+    const chars=['★','✦','✧','✩'];
+    for(let i=0;i<12;i++){
+      const s=document.createElement('span');s.className='ec-star';
+      s.textContent=chars[i%chars.length];
+      s.style.cssText=`left:${Math.random()*100}%;top:${Math.random()*100}%;font-size:${5+Math.random()*8}px;animation-duration:${2+Math.random()*3}s;animation-delay:${Math.random()*4}s;`;
+      s1.appendChild(s);
+    }
+  }
+  /* Particles for card 1 */
+  const p1=document.getElementById('ec1parts');
+  if(p1){
+    for(let i=0;i<10;i++){
+      const p=document.createElement('div');p.className='ec-particle';
+      p.style.cssText=`left:${Math.random()*100}%;bottom:-8px;animation-duration:${3+Math.random()*4}s;animation-delay:${Math.random()*5}s;width:${2+Math.random()*3}px;height:${2+Math.random()*3}px;`;
+      p1.appendChild(p);
+    }
+  }
+  /* Petals for card 2 */
+  const p2=document.getElementById('ec2petals');
+  const petalCols=['rgba(194,67,106,0.55)','rgba(240,120,150,0.45)','rgba(26,107,60,0.45)'];
+  if(p2){
+    for(let i=0;i<8;i++){
+      const petal=document.createElement('div');petal.className='ec-petal';
+      petal.style.cssText=`left:${Math.random()*100}%;top:-15px;background:${petalCols[i%3]};animation-duration:${5+Math.random()*5}s;animation-delay:${Math.random()*6}s;width:${7+Math.random()*7}px;height:${12+Math.random()*9}px;`;
+      p2.appendChild(petal);
+    }
+  }
+  /* Fireflies for card 5 */
+  const ff=document.getElementById('ec5fireflies');
+  if(ff){
+    for(let i=0;i<10;i++){
+      const f=document.createElement('div');f.className='ec-firefly';
+      const hue=140+Math.random()*40;
+      f.style.cssText=`left:${15+Math.random()*70}%;top:${15+Math.random()*70}%;background:hsl(${hue},100%,68%);box-shadow:0 0 6px 2px hsla(${hue},100%,58%,0.6);--fx:${(Math.random()-.5)*60}px;--fy:${(Math.random()-.5)*60}px;animation-duration:${3+Math.random()*5}s;animation-delay:${Math.random()*6}s;`;
+      ff.appendChild(f);
+    }
+  }
+
+  /* Click burst on each ec card */
+  document.querySelectorAll('.ec').forEach(card=>{
+    card.addEventListener('click',function(e){
+      const rect=card.getBoundingClientRect();
+      const x=e.clientX-rect.left,y=e.clientY-rect.top;
+      const burst=document.createElement('div');burst.className='ec-burst';
+      let col='rgba(255,255,255,0.22)';
+      if(card.classList.contains('ec1'))col='rgba(212,175,55,0.3)';
+      if(card.classList.contains('ec2'))col='rgba(194,67,106,0.3)';
+      if(card.classList.contains('ec3'))col='rgba(77,205,205,0.3)';
+      if(card.classList.contains('ec4'))col='rgba(180,130,255,0.3)';
+      if(card.classList.contains('ec5'))col='rgba(60,200,120,0.3)';
+      burst.style.cssText=`left:${x}px;top:${y}px;width:55px;height:55px;margin:-27.5px 0 0 -27.5px;background:radial-gradient(circle,${col} 0%,transparent 70%);`;
+      card.appendChild(burst);setTimeout(()=>burst.remove(),600);
+    });
+  });
+})();
+</script>
+</body>
+</html>
